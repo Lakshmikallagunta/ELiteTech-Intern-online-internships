@@ -1,68 +1,243 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Task 1</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25234a">
+  <meta name="description" content="Lakshmi Kallagunta is a Computer Science student passionate about programming and web development.">
+  <title>Lakshmi Kallagunta | Personal Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #25234a;
+      --accent: #6654d9;
+      --accent-light: #a99bff;
+      --paper: #f5f6fc;
+      --muted: #666675;
+      --line: #e4e3ef;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { margin: 0; background: var(--paper); color: #333; font-family: Arial, sans-serif; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #45bac1; outline-offset: 4px; }
+
+    header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 8%;
+      background: var(--ink);
+      color: white;
+    }
+    header h2 { margin: 0; color: var(--accent-light); font-size: 21px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 24px; }
+    nav a { color: white; font-size: 13px; text-decoration: none; transition: color .2s ease; }
+    nav a:hover { color: var(--accent-light); }
+
+    .home {
+      display: flex;
+      min-height: 78vh;
+      align-items: center;
+      justify-content: space-between;
+      gap: 44px;
+      max-width: 1200px;
+      margin: auto;
+      padding: 58px 8%;
+    }
+    .home-content { max-width: 560px; animation: slide-in .8s ease-out both; }
+    .home-content h3 { margin: 0 0 12px; color: var(--accent); font-size: 20px; }
+    .home-content h1 { margin: 0 0 14px; color: var(--ink); font-size: 45px; line-height: 1.12; }
+    .home-content p { margin: 0 0 23px; color: var(--muted); line-height: 1.8; }
+    .home-image {
+      display: grid;
+      width: 240px;
+      flex: 0 0 240px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 8px solid rgba(255,255,255,.82);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #b6aaff);
+      box-shadow: 0 16px 42px rgba(81,70,229,.18);
+      font-size: 80px;
+      animation: float 3s ease-in-out infinite;
+    }
+    .btn { display: inline-block; padding: 12px 24px; border-radius: 5px; background: var(--accent); color: white; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+    .btn:hover { transform: translateY(-3px); background: #4032a5; }
+
+    section { padding: 62px 8%; }
+    .section-inner { max-width: 1000px; margin: auto; }
+    .section-title { margin: 0 0 34px; color: var(--ink); font-size: 32px; text-align: center; }
+    .section-title span { color: var(--accent); }
+    .about { background: white; text-align: center; }
+    .about p { max-width: 750px; margin: auto; color: var(--muted); line-height: 1.85; }
+
+    .skills { text-align: center; }
+    .skill-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .skill { padding: 15px 24px; border: 1px solid var(--line); border-radius: 6px; background: white; box-shadow: 0 4px 15px rgba(20,18,55,.06); transition: color .2s ease, background .2s ease, transform .2s ease; }
+    .skill:hover { transform: translateY(-4px); background: var(--accent); color: white; }
+
+    .projects { background: white; }
+    .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .project { padding: 25px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 7px; background: #f5f4ff; transition: transform .25s ease, box-shadow .25s ease; }
+    .project:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(20,18,55,.1); }
+    .project h3 { margin: 0 0 10px; color: var(--accent); font-size: 18px; }
+    .project p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+    .education { text-align: center; }
+    .education-box { max-width: 600px; margin: auto; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: white; box-shadow: 0 4px 15px rgba(20,18,55,.06); }
+    .education-box h3 { margin: 0 0 10px; color: var(--accent); }
+    .education-box p { margin: 8px 0; color: var(--muted); line-height: 1.6; }
+
+    .contact { background: var(--ink); color: white; text-align: center; }
+    .contact .section-title { color: white; }
+    .contact p { margin: 12px 0; color: #ddd; }
+    .contact a:not(.btn) { color: var(--accent-light); text-underline-offset: 3px; }
+    .contact .btn { margin-top: 10px; background: var(--accent); color: white; }
+    footer { padding: 18px; background: #17162f; color: white; text-align: center; }
+    footer p { margin: 0; font-size: 12px; }
+
+    .reveal { opacity: 1; transform: none; }
+    .has-motion .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .has-motion .reveal.active { opacity: 1; transform: translateY(0); }
+    @keyframes slide-in { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    @media (max-width: 760px) {
+      header { flex-direction: column; gap: 14px; padding: 16px 5%; }
+      nav { justify-content: center; gap: 8px 16px; }
+      nav a { font-size: 12px; }
+      .home { min-height: 0; flex-direction: column-reverse; gap: 28px; padding: 48px 7% 58px; text-align: center; }
+      .home-content h1 { font-size: 37px; }
+      .home-content h3 { font-size: 18px; }
+      .home-image { width: 180px; flex-basis: 180px; font-size: 62px; }
+      section { padding: 48px 7%; }
+      .section-title { font-size: 27px; }
+      .project-list { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .has-motion .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-  <header class="header">
-    <a class="brand" href="#home">My Website</a>
+  <header>
+    <h2>My Portfolio</h2>
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="eyebrow">Simple. Clear. Effective.</p>
-        <h1>Grow your ideas with confidence.</h1>
-        <p class="intro">Build a stronger online presence with a simple solution designed to help your business move forward.</p>
-        <form class="signup" id="signup-form">
-          <label class="sr-only" for="email">Email address</label>
-          <input id="email" name="email" type="email" placeholder="Enter your email" required>
-          <button type="submit">Get started</button>
-        </form>
-        <p class="form-message" id="form-message" role="status"></p>
+    <section class="home" id="home" aria-labelledby="home-title">
+      <div class="home-content">
+        <h3>Hello, I’m</h3>
+        <h1 id="home-title">Lakshmi Kallagunta</h1>
+        <h3>Computer Science Student</h3>
+        <p>I am a CSE student passionate about programming and web development. I enjoy learning new technologies and creating useful projects.</p>
+        <a href="#contact" class="btn">Contact Me</a>
+      </div>
+      <div class="home-image" aria-hidden="true">👩‍💻</div>
+    </section>
+
+    <section class="about reveal" id="about" aria-labelledby="about-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="about-title">About <span>Me</span></h2>
+        <p>I am pursuing B.Tech in Computer Science and Engineering at Vignan's Foundation for Science, Technology &amp; Research. I have basic knowledge of HTML, CSS, JavaScript, Python, and backend development. I am interested in improving my technical knowledge and gaining practical experience.</p>
       </div>
     </section>
 
-    <section class="about" id="about">
-      <h2>Everything you need, nothing you do not.</h2>
-      <div class="features">
-        <article>
-          <span>01</span>
-          <h3>Easy to use</h3>
-          <p>A clear experience that keeps every next step simple.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Made to grow</h3>
-          <p>Flexible solutions that support your goals as they expand.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>Built for trust</h3>
-          <p>Reliable service and clear communication at every stage.</p>
-        </article>
+    <section class="skills reveal" id="skills" aria-labelledby="skills-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="skills-title">My <span>Skills</span></h2>
+        <div class="skill-list" aria-label="Technical skills">
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">Python</div>
+          <div class="skill">Node.js</div>
+          <div class="skill">SQL</div>
+          <div class="skill">Git &amp; GitHub</div>
+        </div>
       </div>
     </section>
 
-    <section class="cta" id="contact">
-      <h2>Ready to get started?</h2>
-      <p>Contact us and take the first step today.</p>
-      <a href="mailto:example@gmail.com">example@gmail.com</a>
+    <section class="projects reveal" id="projects" aria-labelledby="projects-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="projects-title">My <span>Projects</span></h2>
+        <div class="project-list">
+          <article class="project">
+            <h3>Online Quiz Generator</h3>
+            <p>Developed a web application that generates quizzes, calculates scores automatically, and tracks student performance.</p>
+          </article>
+          <article class="project">
+            <h3>Weather Application</h3>
+            <p>Created a Python application to display weather details such as temperature, humidity, and wind speed using an API.</p>
+          </article>
+          <article class="project">
+            <h3>Hospital Fraud Detection</h3>
+            <p>Developed a system using Python and OCR to extract and analyse information from hospital documents.</p>
+          </article>
+          <article class="project">
+            <h3>Hostel Management System</h3>
+            <p>Created a system to manage hostel details, student information, bookings, and check-in and check-out activities.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="education reveal" id="education" aria-labelledby="education-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="education-title">My <span>Education</span></h2>
+        <div class="education-box">
+          <h3>B.Tech — Computer Science and Engineering</h3>
+          <p>Vignan's Foundation for Science, Technology &amp; Research</p>
+          <p>2023 — 2027</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contact" aria-labelledby="contact-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="contact-title">Contact <span>Me</span></h2>
+        <p>Email: <a href="mailto:lakshmikallagunta329@gmail.com">lakshmikallagunta329@gmail.com</a></p>
+        <p>GitHub: <a href="https://github.com/Lakshmikallagunta" target="_blank" rel="noreferrer">github.com/Lakshmikallagunta</a></p>
+        <p>LinkedIn: Add your LinkedIn profile</p>
+        <a href="mailto:lakshmikallagunta329@gmail.com" class="btn">Send Message</a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 My Website</p>
-  </footer>
+  <footer><p>© 2026 Lakshmi Kallagunta | All Rights Reserved</p></footer>
 
-  <script src="script.js"></script>
+  <script>
+    const revealSections = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('has-motion');
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealSections.forEach((section) => observer.observe(section));
+    }
+  </script>
 </body>
 </html>
