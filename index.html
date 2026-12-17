@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#home">My Website</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Simple. Clear. Effective.</p>
+        <h1>Grow your ideas with confidence.</h1>
+        <p class="intro">Build a stronger online presence with a simple solution designed to help your business move forward.</p>
+        <form class="signup" id="signup-form">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="Enter your email" required>
+          <button type="submit">Get started</button>
+        </form>
+        <p class="form-message" id="form-message" role="status"></p>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2>Everything you need, nothing you do not.</h2>
+      <div class="features">
+        <article>
+          <span>01</span>
+          <h3>Easy to use</h3>
+          <p>A clear experience that keeps every next step simple.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Made to grow</h3>
+          <p>Flexible solutions that support your goals as they expand.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Built for trust</h3>
+          <p>Reliable service and clear communication at every stage.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <h2>Ready to get started?</h2>
+      <p>Contact us and take the first step today.</p>
+      <a href="mailto:example@gmail.com">example@gmail.com</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 My Website</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
